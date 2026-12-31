@@ -1,0 +1,17 @@
+{
+ "theme": "mirc",
+ "id": "shell-mirc",
+ "label": "mlRC Channel 6.16",
+ "limits": {
+  "wall": 900,
+  "title": 523,
+  "roster": 304,
+  "dcc": 560
+ },
+ "extraArt": {
+  "plug": "src/extra-art/mirc-toolbar-01-disconnect-plug.png",
+  "binoculars": "src/extra-art/mirc-toolbar-08-find-binoculars.png",
+  "pencil": "src/extra-art/mirc-toolbar-10-edit-pencil.png",
+  "smiley": "src/extra-art/mirc-toolbar-11-smiley.png"
+ }
+}

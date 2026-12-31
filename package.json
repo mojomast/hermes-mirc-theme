@@ -1,0 +1,17 @@
+{
+  "name": "hermes-mirc-theme",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node tests/basic.mjs",
+    "test:e2e": "node tests/audit-controls.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.1"
+  }
+}

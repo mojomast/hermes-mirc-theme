@@ -1,0 +1,11 @@
+name: hermes-mirc-shell
+version: "1.0.0"
+description: "mlRC Channel 6.16: a classic IRC client shell for Hermes Desktop, with channel conversations, nick lists and customizable menus."
+author: "Kyle Durepos"
+manifest_version: 1
+kind: standalone
+requires_hermes: ">=1.1.2"
+provides_tools: []
+provides_hooks: []
+provides_middleware: []
+requires_env: []

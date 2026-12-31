@@ -1,0 +1,487 @@
+
+@font-face { font-family: "Fixedsys Excelsior"; src: url(data:font/woff2;base64,FONT_FSEX) format("woff2"); font-display: swap; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] {
+  --rt-top: 80px; --rt-bottom: 46px; --rt-right: 150px;
+  --rt-font: "Liberation Sans", Arial, sans-serif;
+  --mc-face: #d4d0c8; --mc-mono: "Fixedsys Excelsior", "Liberation Mono", "Courier New", monospace;
+  --mc-raised: inset -1px -1px #404040, inset 1px 1px #fff, inset -2px -2px #808080, inset 2px 2px #d4d0c8;
+  --mc-inset: inset 1px 1px #808080, inset -1px -1px #fff, inset 2px 2px #404040, inset -2px -2px #d4d0c8;
+  --mc-wall: var(--art-wall);
+  --ui-chat-surface-background: #fff !important; --ui-editor-surface-background: #fff !important;
+  --ui-sidebar-surface-background: #fff !important; --ui-bg-chrome: #d4d0c8 !important;
+  --ui-text-primary: #101010 !important; --ui-text-secondary: #303030 !important; --ui-text-tertiary: #505050 !important;
+  --noise-opacity-mul: 0 !important;
+  --portal-radius-control: 0px; --portal-radius-card: 0px;
+}
+:root[data-shell=portal][data-hermes-theme="shell-mirc"][data-rt-wall=gray] { --mc-wall: linear-gradient(#bdbdbd, #bdbdbd); }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"][data-rt-wall=navy] { --mc-wall: linear-gradient(#000050, #000080); }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"][data-mc-nonicks] { --rt-right: 0px; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"][data-mc-nonicks] .mc-nicks { display: none; }
+
+/* MDI desktop */
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] :is(body, [data-contrib-shell], [data-slot=sidebar-wrapper]) {
+  background: #808080 var(--mc-wall) center/cover fixed !important; font-family: var(--rt-font);
+}
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-slot=layout-tree] { background: transparent !important; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-tree-split=spl-root] { background: transparent !important; gap: 0 !important; }
+
+/* ---- top chrome ---- */
+.mc-top { background: var(--mc-face); color: #000; box-shadow: inset 0 1px #fff, 0 1px #808080; height: 80px; }
+.mc-title { height: 24px; display: flex; align-items: center; gap: 5px; padding: 2px 3px 2px 5px; margin: 2px 2px 0; color: #fff; font: bold 12px/18px "Tahoma", "Liberation Sans", sans-serif; background: linear-gradient(90deg, #0a0a7a, #2a4fc8); }
+.mc-title-icon { width: 16px; height: 16px; background: var(--art-helmet) center/contain no-repeat; flex: none; }
+.mc-title-text { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mc-caps { display: flex; gap: 2px; }
+.mc-cap { width: 18px; height: 16px; background: var(--mc-face); box-shadow: var(--mc-raised); border: 0; padding: 0; position: relative; }
+.mc-cap-min::after { content: ""; position: absolute; left: 4px; right: 6px; bottom: 3px; height: 2px; background: #000; }
+.mc-cap-max::after { content: ""; position: absolute; inset: 3px 4px; border: 1px solid #000; border-top-width: 2px; }
+.mc-cap-close::before, .mc-cap-close::after { content: ""; position: absolute; left: 8px; top: 3px; width: 2px; height: 10px; background: #000; }
+.mc-cap-close::before { transform: rotate(45deg); } .mc-cap-close::after { transform: rotate(-45deg); }
+.mc-menubar { height: 20px; display: flex; align-items: center; padding: 0 4px; font: 12px "Tahoma", "Liberation Sans", sans-serif; }
+.mc-menu-head { border: 0; background: transparent; padding: 1px 7px; color: #000; }
+.mc-menu-head:hover, .mc-menu-head[aria-expanded=true] { background: #0a246a; color: #fff; }
+.mc-menu-pop { background: var(--mc-face); box-shadow: var(--mc-raised), 2px 2px 3px #0005; font: 12px "Tahoma", "Liberation Sans", sans-serif; }
+.mc-menu-pop .mc-menu-item { color: #000; display: flex; justify-content: space-between; gap: 20px; }
+.mc-menu-pop .mc-menu-item:hover { background: #0a246a; color: #fff; }
+.mc-menu-key { opacity: .7; }
+.mc-toolbar { height: 32px; display: flex; align-items: center; gap: 1px; padding: 2px 4px; box-shadow: inset 0 1px #fff, inset 0 -1px #808080; }
+.mc-tool { width: 28px; height: 26px; border: 0; background: transparent center/22px 22px no-repeat; }
+.mc-tool:hover { box-shadow: var(--mc-raised); }
+.mc-tool:active { box-shadow: var(--mc-inset); }
+.mc-tool[data-icon=bolt] { background-image: var(--art-bolt); }
+.mc-tool[data-icon=plug] { background-image: var(--art-plug); }
+.mc-tool[data-icon=computer] { background-image: var(--art-computer); }
+.mc-tool[data-icon=folder] { background-image: var(--art-folder); }
+.mc-tool[data-icon=chat] { background-image: var(--art-chat); }
+.mc-tool[data-icon=bubble] { background-image: var(--art-bubble); }
+.mc-tool[data-icon=agents] { background-image: var(--art-agents); }
+.mc-tool[data-icon=search] { background-image: var(--art-search); }
+.mc-tool[data-icon=binoculars] { background-image: var(--art-binoculars); }
+.mc-tool[data-icon=docs] { background-image: var(--art-docs); }
+.mc-tool[data-icon=pencil] { background-image: var(--art-pencil); }
+.mc-tool[data-icon=smiley] { background-image: var(--art-smiley); }
+.mc-tool[data-icon=clock] { background-image: var(--art-hourglass); }
+.mc-tool[data-icon=network] { background-image: var(--art-network); }
+.mc-tool[data-icon=folder2] { background-image: var(--art-transfer); }
+.mc-tool[data-icon=nicks] { background-image: var(--art-roster); }
+.mc-tool[data-icon=settings] { background-image: var(--art-antenna); }
+.mc-tool[data-icon=help] { background-image: var(--art-info); }
+.mc-toolsep { width: 6px; height: 24px; border-left: 1px solid #808080; border-right: 1px solid #fff; margin: 0 3px; }
+
+/* ---- left rail becomes the server/channel tree ---- */
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-slot=global-nav] {
+  width: 190px !important; min-width: 190px !important; max-width: 190px !important;
+  background: #fff !important; color: #000 !important; margin: 4px 0 4px 4px !important;
+  box-shadow: var(--mc-inset) !important; border: 0 !important; padding: 22px 3px 3px !important;
+  position: relative; overflow: auto !important; font: 13px var(--mc-mono) !important;
+  --nav-label-opacity: 1 !important;
+}
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-slot=global-nav]::before {
+  content: "hermes.local"; position: absolute; top: 0; left: 0; right: 0; height: 20px; padding: 1px 6px 1px 24px;
+  font: bold 12px/18px "Tahoma", "Liberation Sans", sans-serif; color: #fff; background: linear-gradient(90deg, #0a0a7a, #2a4fc8) var(--art-network) 4px center/16px 12px no-repeat;
+}
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-slot=global-nav] :is([data-slot=global-nav-header], [data-slot=global-nav-resize-handle]) { display: none !important; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-slot=global-nav] > div { flex: none !important; gap: 0 !important; padding: 0 !important; margin: 0 !important; border: 0 !important; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-slot=global-nav] button {
+  flex-direction: row !important; justify-content: flex-start !important; align-items: center !important; gap: 6px !important;
+  width: calc(100% - 14px) !important; height: 22px !important; min-height: 22px !important; margin-left: 14px !important;
+  padding: 0 4px !important; color: #000 !important; background: transparent !important; border-radius: 0 !important; box-shadow: none !important;
+  font: 13px var(--mc-mono) !important; position: relative;
+}
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-slot=global-nav] button::before {
+  content: ""; position: absolute; left: -9px; top: 50%; width: 8px; border-top: 1px dotted #808080;
+}
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-slot=global-nav] button > span:first-child {
+  width: 16px !important; height: 16px !important; min-width: 16px !important; background: var(--navico, var(--art-folder)) center/contain no-repeat !important;
+}
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-slot=global-nav] button > span:first-child > * { opacity: 0 !important; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-slot=global-nav] button > span:last-child { font: 13px var(--mc-mono) !important; color: inherit !important; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-slot=global-nav] button:hover { background: #e8e8ff !important; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-slot=global-nav] button[aria-current], 
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-slot=global-nav] [data-nav-spot=chat][aria-pressed=true] { background: #0a246a !important; color: #fff !important; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-nav-spot=chat] { --navico: var(--art-chat); }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-nav-spot=profiles] { --navico: var(--art-agents); }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-nav-spot=capabilities] { --navico: var(--art-network); }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [aria-label="Hermes Market"] { --navico: var(--art-globe); }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-nav-spot=artifacts] { --navico: var(--art-folder); }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-nav-spot=cron] { --navico: var(--art-hourglass); }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-nav-spot=inbox] { --navico: var(--art-mail); }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-nav-spot=notifications] { --navico: var(--art-bubble); }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-slot=global-nav-settings] { --navico: var(--art-key); }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-slot=nav-unread-count] { background: #c00 !important; color: #fff !important; border-radius: 0 !important; font: 11px var(--mc-mono) !important; }
+
+/* ---- sessions pane: channel list window ---- */
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-tree-group="grp-sessions"] {
+  background: #fff !important; margin: 4px 0 4px 3px !important; box-shadow: var(--mc-raised) !important; border-radius: 0 !important;
+}
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-tree-group="grp-sessions"] [data-slot=sidebar] { background: #fff !important; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-tree-group="grp-sessions"] [data-window-drag][data-sidebar],
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-slot=sidebar-content] > [data-window-drag] {
+  background: linear-gradient(90deg, #7a7a7a, #a8a8a8) !important; color: #fff !important; min-height: 20px !important; height: 20px !important;
+}
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-slot=sidebar-content] > [data-window-drag] * { color: #fff !important; font: bold 12px "Tahoma", "Liberation Sans", sans-serif !important; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-slot=new-session-split] button {
+  background: var(--mc-face) !important; color: #000 !important; border-radius: 0 !important; box-shadow: var(--mc-raised) !important; font: 12px "Tahoma", "Liberation Sans", sans-serif !important;
+}
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] .portal-session-row { border-radius: 0 !important; font: 13px var(--mc-mono) !important; color: #000 !important; min-height: 20px !important; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] .portal-session-row::before { content: "#"; color: #008000; margin-right: 2px; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] .portal-session-row:hover { background: #e8e8ff !important; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] :is(.portal-session-row[aria-current], .portal-session-item[aria-current] .portal-session-row, .portal-session-row[data-active=true]) { background: #0a246a !important; color: #fff !important; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-slot=agent-heading] { border-radius: 0 !important; font: 13px var(--mc-mono) !important; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-slot=sidebar-section-label] { font: bold 12px "Tahoma", "Liberation Sans", sans-serif !important; color: #000 !important; }
+
+/* ---- main channel window ---- */
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-tree-group="grp-main"] {
+  background: #fff !important; margin: 4px 4px 4px 3px !important; box-shadow: var(--mc-raised) !important; border-radius: 0 !important; overflow: hidden;
+}
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-panel-header] {
+  background: linear-gradient(90deg, #0a0a7a, #2a4fc8) !important; min-height: 22px !important; height: 22px !important; color: #fff !important;
+}
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-slot=pane-tab] { background: transparent !important; border: 0 !important; box-shadow: none !important; color: #fff !important; border-radius: 0 !important; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-slot=pane-tab-label] { font: bold 12px "Tahoma", "Liberation Sans", sans-serif !important; color: #fff !important; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-slot=pane-tab-label]::before { content: "#"; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-slot=pane-tab-label] span { color: #fff !important; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-panel-header] button { color: #fff !important; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-chat-surface] { background: #fff !important; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-chat-landing=true] [data-slot=composer-bounds] { background: #fff !important; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-chat-surface] :is([data-slot=aui_thread-content], [data-slot=aui_assistant-message-content], .composer-human-message) {
+  font-family: var(--mc-mono) !important; font-size: 14px !important; line-height: 18px !important;
+}
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] .composer-human-message {
+  background: transparent !important; border: 0 !important; box-shadow: none !important; color: #0000c0 !important; border-radius: 0 !important; padding: 0 !important;
+}
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] .composer-human-message::before { content: "<you> "; color: #0000c0; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-slot=aui_assistant-message-content] { background: transparent !important; color: #000 !important; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-slot=aui_assistant-message-content]::before { content: "<@hermes> "; color: #c00000; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-slot=aui_assistant-message-root],
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-slot=aui_user-message-root] { padding-block: 1px !important; }
+/* join line at the top of a conversation */
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-chat-surface]:not([data-chat-landing=true]) [data-slot=aui_thread-content]::before {
+  content: "* Now talking in this channel. Type a message below."; display: block; color: #008000; font: 14px/18px var(--mc-mono); padding: 4px 0;
+}
+/* landing */
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-chat-landing=true] h1 { font: bold 16px var(--mc-mono) !important; color: #000080 !important; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-slot=composer-dock]:has(h1)::before { background-image: var(--art-winged) !important; }
+
+/* composer = edit box */
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-slot=composer-surface] {
+  background: #fff !important; border-radius: 0 !important; box-shadow: var(--mc-inset) !important; border: 0 !important;
+}
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-slot=composer-surface] > .pointer-events-none { background: transparent !important; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-slot=composer-rich-input] { font: 14px/18px var(--mc-mono) !important; color: #000 !important; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-chat-surface]:not([data-chat-landing=true]) [data-slot=composer-root] { background: var(--mc-face) !important; padding: 4px !important; border-radius: 0 !important; box-shadow: inset 0 1px #fff !important; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-slot=composer-surface] button {
+  border-radius: 0 !important;
+}
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-slot=composer-surface] .portal-composer-send { background: var(--mc-face) !important; color: #000 !important; box-shadow: var(--mc-raised) !important; }
+
+/* ---- nick list ---- */
+.mc-nicks { background: #fff; margin: 4px 4px 4px 0; box-shadow: var(--mc-inset); display: flex; flex-direction: column; color: #000; }
+.mc-nicks-head { height: 20px; background: linear-gradient(90deg, #7a7a7a, #a8a8a8); color: #fff; font: bold 12px/20px "Tahoma", "Liberation Sans", sans-serif; padding: 0 6px; overflow: hidden; white-space: nowrap; }
+.mc-nicks-list { list-style: none; margin: 0; padding: 3px 4px; overflow: auto; font: 13px/18px var(--mc-mono); }
+.mc-nick { padding-left: 20px; background: var(--art-user) left center/15px 15px no-repeat; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mc-nick-agent { background-image: var(--art-operator); }
+.mc-nick-me { background-image: var(--art-voice); }
+
+/* ---- bottom switchbar + status ---- */
+.mc-bottom { height: 46px; background: var(--mc-face); display: flex; flex-direction: column; box-shadow: inset 0 1px #fff; }
+.mc-switchbar { height: 24px; display: flex; align-items: center; gap: 2px; padding: 2px 4px; overflow: hidden; box-shadow: inset 0 -1px #808080; }
+.mc-switch { height: 20px; display: inline-flex; align-items: center; gap: 4px; border: 0; background: var(--mc-face); box-shadow: var(--mc-raised); padding: 0 8px; font: 12px "Tahoma", "Liberation Sans", sans-serif; color: #000; max-width: 200px; white-space: nowrap; overflow: hidden; }
+.mc-switch[aria-pressed=true] { box-shadow: var(--mc-inset); background: #e4e0d8; font-weight: bold; }
+.mc-switch-ico { width: 14px; height: 14px; background: var(--art-chat) center/contain no-repeat; flex: none; }
+.mc-switch-status { background-image: var(--art-computer); }
+.mc-status { height: 22px; display: flex; align-items: center; gap: 3px; padding: 2px 4px; font: 12px "Tahoma", "Liberation Sans", sans-serif; color: #000; }
+.mc-status-cell { height: 18px; display: inline-flex; align-items: center; gap: 5px; padding: 0 8px; box-shadow: inset 1px 1px #808080, inset -1px -1px #fff; white-space: nowrap; }
+.mc-status-conn { min-width: 150px; }
+.mc-status-state { flex: 1; }
+.mc-led { width: 10px; height: 10px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #b6ffb6, #10a010 60%, #064006); box-shadow: 0 0 0 1px #404040; }
+.mc-off .mc-led { background: radial-gradient(circle at 35% 35%, #ffd0d0, #c01010 60%, #400606); }
+.mc-users-ico { width: 16px; height: 14px; background: var(--art-agents) center/contain no-repeat; }
+
+/* ---- dialog ---- */
+.rt-dialog.rt-walldlg { background: var(--mc-face, #d4d0c8); box-shadow: var(--mc-raised, 0 0 0 2px #fff); min-width: 420px; }
+.rt-walldlg .rt-dtitle { background: linear-gradient(90deg, #0a0a7a, #2a4fc8); color: #fff; font: bold 12px "Tahoma", "Liberation Sans", sans-serif; }
+.rt-walldlg .rt-dclose { width: 18px; height: 16px; background: #d4d0c8; border: 0; box-shadow: inset -1px -1px #404040, inset 1px 1px #fff; }
+.rt-walldlg .rt-dbtn { background: #d4d0c8; border: 0; box-shadow: inset -1px -1px #404040, inset 1px 1px #fff, inset -2px -2px #808080, inset 2px 2px #d4d0c8; font: 12px "Tahoma", "Liberation Sans", sans-serif; }
+:root[data-hermes-theme="shell-mirc"] .rt-wallswatch[data-value=marble], :root[data-hermes-theme="shell-mirc"] .rt-wallpreview { }
+.rt-walldlg[data-rt-draft=gray] .rt-wallpreview { background: #bdbdbd; }
+.rt-walldlg[data-rt-draft=navy] .rt-wallpreview { background: #000080; }
+
+/* ---- settings / overlay pages as MDI windows ---- */
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-overlay-surface] { background: var(--mc-face) !important; color: #000 !important; box-shadow: var(--mc-raised) !important; border-radius: 0 !important; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-overlay-surface] .portal-page-header { background: linear-gradient(90deg, #0a0a7a, #2a4fc8) !important; color: #fff !important; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-overlay-surface] .portal-page-header h1 { color: #fff !important; font: bold 13px "Tahoma", "Liberation Sans", sans-serif !important; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-slot=settings-content] { font-family: "Tahoma", "Liberation Sans", sans-serif; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] .settings-home-row { border-radius: 0 !important; }
+
+@media (max-width: 1100px) {
+  :root[data-shell=portal][data-hermes-theme="shell-mirc"] { --rt-right: 0px; }
+  .mc-nicks { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .mc-led { animation: none; } }
+
+/* IRC lines are left aligned: user text starts at the left like the channel log */
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-slot=aui_user-message-root] { align-items: flex-start !important; position: static !important; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-slot=aui_user-bubble-actions] { width: 100% !important; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] .composer-human-message { align-items: flex-start !important; text-align: left !important; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-slot=aui_user-bubble-tail] { display: none !important; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-slot=aui_user-message-text] { text-align: left !important; }
+
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] .composer-human-message { display: block !important; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] .composer-human-message::before { float: left; margin-right: 4px; }
+
+/* Keep the theme's title bar, menus and tabs visible above Settings and other overlay pages. */
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-overlay-surface] { top: var(--rt-top) !important; bottom: var(--rt-bottom) !important; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] :has(> [data-overlay-surface]) { top: var(--rt-top) !important; bottom: var(--rt-bottom) !important; }
+
+/* ==== combined channel tree: the sessions pane is docked under the rail's nav rows ==== */
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] {
+  --mc-tree-w: 236px; --mc-nav-h: 234px;
+}
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-slot=global-nav] {
+  width: var(--mc-tree-w) !important; min-width: var(--mc-tree-w) !important; max-width: var(--mc-tree-w) !important;
+  margin: 4px 3px 4px 4px !important; padding-bottom: 0 !important;
+}
+/* tree trunk line down the rail */
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-slot=global-nav]::after {
+  content: ""; position: absolute; left: 11px; top: 24px; bottom: 4px; border-left: 1px dotted #808080; pointer-events: none;
+}
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-tree-split=spl-root] > div:has(> [data-tree-group=grp-sessions]) {
+  position: fixed !important; z-index: 6;
+  left: 5px !important; width: calc(var(--mc-tree-w) - 2px) !important;
+  min-width: 0 !important; max-width: none !important; flex: none !important;
+  top: calc(var(--rt-top) + 4px + var(--mc-nav-h)) !important;
+  bottom: calc(var(--rt-bottom) + 5px) !important;
+  height: auto !important;
+}
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-tree-group=grp-sessions] {
+  margin: 0 !important; box-shadow: none !important; background: #fff !important; border-radius: 0 !important;
+}
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-tree-group=grp-sessions] [data-slot=sidebar] { width: 100% !important; }
+/* the sash next to the docked pane would float over the chat */
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-tree-split=spl-root] > div:has(> [data-tree-group=grp-sessions]) ~ div [aria-label="Resize panes"] { display: none !important; }
+
+/* "Recent chats" folder row replaces the grey Chats header card */
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-tree-group=grp-sessions] .portal-sidebar-head {
+  background: #fff !important; height: 22px !important; min-height: 22px !important; padding: 0 4px 0 30px !important;
+  position: relative; box-shadow: none !important; border: 0 !important;
+}
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-tree-group=grp-sessions] .portal-sidebar-head::before {
+  content: ""; position: absolute; left: 8px; top: 3px; width: 16px; height: 16px; background: var(--art-folder) center/contain no-repeat;
+}
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-tree-group=grp-sessions] .portal-sidebar-head::after {
+  content: ""; position: absolute; left: 0; top: 50%; width: 7px; border-top: 1px dotted #808080;
+}
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-tree-group=grp-sessions] .portal-sidebar-wordmark {
+  font: 13px var(--mc-mono) !important; color: #000 !important; text-transform: none !important; letter-spacing: 0 !important;
+}
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-tree-group=grp-sessions] .portal-sidebar-wordmark { font-size: 0 !important; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-tree-group=grp-sessions] .portal-sidebar-wordmark::after { content: "Recent chats"; font: 13px var(--mc-mono); color: #000; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-tree-group=grp-sessions] [data-slot=portal-sidebar-head-actions] button {
+  width: 18px !important; height: 18px !important; border-radius: 0 !important; color: #000 !important; background: transparent !important;
+}
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-tree-group=grp-sessions] [data-slot=sidebar-content] { gap: 0 !important; background: #fff !important; }
+
+/* New chat as a tree row */
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-tree-group=grp-sessions] .portal-new-session { padding: 0 4px 0 22px !important; margin: 0 !important; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-tree-group=grp-sessions] [data-slot=new-session-split] button {
+  background: transparent !important; box-shadow: none !important; height: 22px !important; min-height: 22px !important; padding: 0 4px !important;
+  justify-content: flex-start !important; font: 13px var(--mc-mono) !important; width: 100% !important;
+}
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-tree-group=grp-sessions] [data-slot=new-session-split] button:hover { background: #e8e8ff !important; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-tree-group=grp-sessions] .portal-new-session-icon { width: 16px !important; height: 16px !important; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-tree-group=grp-sessions] [data-slot=new-session-shortcut] { display: none !important; }
+
+/* Agents section becomes tree rows */
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-tree-group=grp-sessions] .portal-sidebar-sections { padding: 0 !important; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-tree-group=grp-sessions] [data-slot=sidebar-section-label] { display: none !important; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-tree-group=grp-sessions] [data-slot=gateway-heading] {
+  background: transparent !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; min-height: 22px !important; height: 22px !important;
+}
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-tree-group=grp-sessions] [data-slot=agent-group] {
+  background: transparent !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important;
+}
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-tree-group=grp-sessions] .portal-session-row { min-height: 20px !important; padding-block: 0 !important; background: transparent; }
+
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-tree-group=grp-sessions] .portal-session-row { background: transparent !important; color: #000 !important; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-tree-group=grp-sessions] .portal-session-row :is(span, button) { color: inherit !important; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-tree-group=grp-sessions] .portal-session-row:has([aria-current=page]),
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-tree-group=grp-sessions] .portal-session-row[aria-current] { background: #0a246a !important; color: #fff !important; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-tree-group=grp-sessions] .portal-row-action { border-radius: 0 !important; }
+/* empty pinned shelf is absolutely placed and paints a grey block */
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-tree-group=grp-sessions] [data-slot=pinned-shelf]:empty { display: none !important; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-tree-group=grp-sessions] [data-slot=pinned-shelf] { background: transparent !important; }
+/* agent card -> tree node */
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-tree-group=grp-sessions] [data-slot=agent-heading] {
+  background: transparent !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; height: 22px !important; min-height: 22px !important;
+}
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-tree-group=grp-sessions] .portal-agent-outline { display: none !important; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-tree-group=grp-sessions] .portal-agent-avatar { width: 16px !important; height: 16px !important; border-radius: 0 !important; background: var(--art-operator) center/contain no-repeat !important; box-shadow: none !important; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-tree-group=grp-sessions] .portal-agent-avatar > * { opacity: 0 !important; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-tree-group=grp-sessions] [data-slot=agent-heading] button { height: 20px !important; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-tree-group=grp-sessions] .portal-agent-text,
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-tree-group=grp-sessions] .portal-agent-text * { font: 13px var(--mc-mono) !important; color: #000 !important; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-tree-group=grp-sessions] [data-slot=gateway-group] { background: transparent !important; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-tree-group=grp-sessions] .portal-machine-row { height: 22px !important; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-tree-group=grp-sessions] .portal-machine-name { font: 13px var(--mc-mono) !important; color: #000 !important; white-space: nowrap; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-tree-group=grp-sessions] .portal-machine-status { font: 12px var(--mc-mono) !important; }
+
+
+/* usage stats offer as a small mIRC notice window */
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] .portal-usage-offer {
+  background: var(--mc-face) !important; border: 0 !important; border-radius: 0 !important; box-shadow: var(--mc-raised) !important;
+  margin: 4px !important; padding: 22px 8px 8px !important; color: #000 !important; position: relative;
+}
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] .portal-usage-offer::before {
+  content: "mlRC Notice"; position: absolute; top: 2px; left: 2px; right: 2px; height: 17px; padding: 0 5px;
+  background: linear-gradient(90deg, #0a0a7a, #2a4fc8); color: #fff; font: bold 11px/17px "Tahoma", "Liberation Sans", sans-serif;
+}
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] .portal-usage-offer :is(h2, p) { color: #000 !important; font: 12px "Tahoma", "Liberation Sans", sans-serif !important; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] .portal-usage-offer h2 { font-weight: bold !important; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] .portal-usage-offer button.portal-usage-offer-action {
+  background: var(--mc-face) !important; color: #000 !important; border: 0 !important; border-radius: 0 !important; box-shadow: var(--mc-raised) !important; font: 12px "Tahoma", "Liberation Sans", sans-serif !important; padding: 2px 8px !important;
+}
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] .portal-usage-offer .portal-usage-offer-link { color: #000080 !important; }
+
+/* wallpaper picker: show the real backdrop in the preview and swatches */
+:root[data-hermes-theme="shell-mirc"] .rt-walldlg .rt-wallpreview { background: #808080 var(--art-wall) center/cover; }
+:root[data-hermes-theme="shell-mirc"] .rt-wallswatch[data-value=marble] { background: #808080 var(--art-wall) center/cover; }
+:root[data-hermes-theme="shell-mirc"] .rt-wallswatch[data-value=gray] { background: #bdbdbd; }
+:root[data-hermes-theme="shell-mirc"] .rt-wallswatch[data-value=navy] { background: #000080; }
+:root[data-hermes-theme="shell-mirc"] .rt-walldlg[data-rt-draft=marble] .rt-wallpreview { background: #808080 var(--art-wall) center/cover; }
+
+/* device row: not part of the mIRC tree; the status bar shows the connection */
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-tree-group=grp-sessions] [data-slot=gateway-heading] { display: none !important; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-tree-group=grp-sessions] .portal-agent-subtitle { display: none !important; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-tree-group=grp-sessions] .portal-agent-text { height: 18px !important; justify-content: center !important; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-tree-group=grp-sessions] .portal-agent-chat { align-items: center !important; gap: 5px !important; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-tree-group=grp-sessions] [data-slot=agent-heading] :is([data-slot=dropdown-menu-trigger], [aria-label^="New chat with this agent"], .portal-agent-collapse-hold) { opacity: .55; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-tree-group=grp-sessions] .portal-agent-chat::before { content: "@"; font: 13px var(--mc-mono); color: #000; }
+/* notice title bar above the card background */
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] .portal-usage-offer::before { z-index: 0; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] .portal-usage-offer > * { position: relative; z-index: 1; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] .portal-usage-offer > button { position: absolute; z-index: 2; top: 1px !important; right: 3px !important; width: 16px !important; height: 15px !important; color: #000 !important; background: var(--mc-face) !important; border-radius: 0 !important; box-shadow: var(--mc-raised) !important; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] .portal-usage-offer { padding-top: 24px !important; }
+
+/* notice window title: paint the bar on the card itself (the pseudo-element bar did not paint) */
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] .portal-usage-offer {
+  background: linear-gradient(90deg, #0a0a7a, #2a4fc8) top 2px left 2px / calc(100% - 4px) 17px no-repeat, var(--mc-face) !important;
+}
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] .portal-usage-offer::before { display: none !important; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] .mc-notice-title {
+  position: absolute !important; z-index: 1; top: 2px; left: 7px; height: 17px; color: #fff; pointer-events: none;
+  font: bold 11px/17px "Tahoma", "Liberation Sans", sans-serif;
+}
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-tree-group=grp-sessions] .portal-agent-chat::before { content: none; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-tree-group=grp-sessions] .portal-agent-name::before { content: "@"; }
+
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] .portal-usage-offer::after { background-image: none !important; content: none !important; }
+
+/* options dialog skin: mIRC Options */
+.rt-options { font: 12px "Tahoma", "Liberation Sans", sans-serif; }
+.rt-options .rt-onav { box-shadow: var(--mc-inset); border: 0; }
+.rt-options .rt-oh { font-weight: bold; }
+/* color schemes */
+:root[data-shell=portal][data-hermes-theme="shell-mirc"][data-rt-scheme=teal] { --mc-title-bg: linear-gradient(90deg, #004040, #008080); --mc-sel: #006666; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"][data-rt-scheme=burgundy] { --mc-title-bg: linear-gradient(90deg, #4a0018, #9a2040); --mc-sel: #7a1830; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"][data-rt-scheme=slate] { --mc-title-bg: linear-gradient(90deg, #303030, #707070); --mc-sel: #505050; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"][data-rt-scheme] .mc-title,
+:root[data-shell=portal][data-hermes-theme="shell-mirc"][data-rt-scheme] [data-panel-header],
+:root[data-shell=portal][data-hermes-theme="shell-mirc"][data-rt-scheme] [data-slot=global-nav]::before { background-image: var(--mc-title-bg, linear-gradient(90deg, #0a0a7a, #2a4fc8)) !important; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"][data-rt-scheme] .rt-walldlg .rt-dtitle { background: var(--mc-title-bg, linear-gradient(90deg, #0a0a7a, #2a4fc8)); }
+/* fonts */
+:root[data-shell=portal][data-hermes-theme="shell-mirc"][data-rt-font=sans] [data-chat-surface] :is([data-slot=aui_thread-content], [data-slot=aui_assistant-message-content], .composer-human-message),
+:root[data-shell=portal][data-hermes-theme="shell-mirc"][data-rt-font=sans] [data-slot=composer-rich-input] { font-family: "Liberation Sans", Arial, sans-serif !important; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"][data-rt-font=mono] [data-chat-surface] :is([data-slot=aui_thread-content], [data-slot=aui_assistant-message-content], .composer-human-message),
+:root[data-shell=portal][data-hermes-theme="shell-mirc"][data-rt-font=mono] [data-slot=composer-rich-input] { font-family: "Liberation Mono", "Courier New", monospace !important; }
+/* density */
+:root[data-shell=portal][data-hermes-theme="shell-mirc"][data-rt-density=compact] { --rt-top: 70px; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"][data-rt-density=compact] .mc-top { height: 70px; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"][data-rt-density=compact] .mc-toolbar { height: 26px; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"][data-rt-density=compact] .mc-tool { height: 22px; background-size: 18px 18px; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"][data-rt-density=spacious] { --rt-top: 90px; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"][data-rt-density=spacious] .mc-top { height: 90px; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"][data-rt-density=spacious] .mc-toolbar { height: 40px; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"][data-rt-density=spacious] .mc-tool { width: 34px; height: 34px; background-size: 28px 28px; }
+/* decoration toggles */
+:root[data-shell=portal][data-hermes-theme="shell-mirc"][data-rt-hide-nicks] { --rt-right: 0px; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"][data-rt-hide-nicks] .mc-nicks { display: none; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"][data-rt-hide-toolbar] .mc-toolbar { display: none; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"][data-rt-hide-toolbar] { --rt-top: 48px; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"][data-rt-hide-toolbar] .mc-top { height: 48px; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"][data-rt-hide-switchbar] .mc-switchbar { display: none; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"][data-rt-hide-switchbar] { --rt-bottom: 22px; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"][data-rt-hide-switchbar] .mc-bottom { height: 22px; }
+
+/* winged landing art: draw once instead of tiling across the composer dock */
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-slot=composer-dock]:has(h1)::before { background-repeat: no-repeat !important; background-position: center bottom !important; background-size: auto 90px !important; }
+
+/* Chats shown as a slide-over sheet (medium and narrow windows): dock it under the nav rows as the lower part of the tree */
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] div.absolute.z-40:has(> [data-slot=sidebar].portal-sidebar) {
+  position: fixed !important; z-index: 6 !important;
+  left: 5px !important; width: calc(var(--mc-tree-w) - 2px) !important;
+  top: calc(var(--rt-top) + 4px + var(--mc-nav-h)) !important;
+  bottom: calc(var(--rt-bottom) + 5px) !important;
+  height: auto !important; padding-top: 0 !important;
+  background: #fff !important; box-shadow: none !important;
+}
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] div.absolute.z-40:has(> [data-slot=sidebar].portal-sidebar) [data-slot=sidebar] { background: #fff !important; width: 100% !important; }
+/* narrow windows: the rail itself becomes a slide-over; keep it inside the tree column */
+@media (max-width: 760px) {
+  :root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-slot=global-nav] { z-index: 7 !important; }
+  :root[data-shell=portal][data-hermes-theme="shell-mirc"] .mc-toolbar { overflow-x: auto; }
+}
+
+/* narrow slide-over backdrop: keep the theme chrome and panels undimmed */
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] div.inset-0.z-30[class~="absolute"] { background-color: transparent !important; }
+
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-slot=composer-dock]:has(h1)::before { opacity: .0 !important; }
+@media (min-width: 761px) { :root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-slot=composer-dock]:has(h1)::before { opacity: 1 !important; } }
+
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] div.absolute.z-40:has(> [data-slot=sidebar].portal-sidebar) { z-index: 8 !important; }
+
+/* slide-over chats sheet: same tree styling as the docked sessions pane */
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] div.absolute.z-40:has(> [data-slot=sidebar].portal-sidebar) {
+  top: calc(var(--rt-top) + 8px + var(--mc-nav-h) + 22px) !important;
+}
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] div.absolute.z-40:has(> [data-slot=sidebar].portal-sidebar) [data-slot=pinned-shelf]:empty { display: none !important; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] div.absolute.z-40:has(> [data-slot=sidebar].portal-sidebar) .portal-sidebar-head {
+  background: #fff !important; height: 22px !important; min-height: 22px !important; padding: 0 4px 0 30px !important; position: relative;
+}
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] div.absolute.z-40:has(> [data-slot=sidebar].portal-sidebar) .portal-sidebar-wordmark { font-size: 0 !important; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] div.absolute.z-40:has(> [data-slot=sidebar].portal-sidebar) .portal-sidebar-wordmark::after { content: "Recent chats"; font: 13px var(--mc-mono); color: #000; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] div.absolute.z-40:has(> [data-slot=sidebar].portal-sidebar) .portal-sidebar-head::before {
+  content: ""; position: absolute; left: 8px; top: 3px; width: 16px; height: 16px; background: var(--art-folder) center/contain no-repeat;
+}
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] div.absolute.z-40:has(> [data-slot=sidebar].portal-sidebar) [data-slot=new-session-split] button {
+  background: transparent !important; box-shadow: none !important; height: 22px !important; min-height: 22px !important; justify-content: flex-start !important; font: 13px var(--mc-mono) !important; color: #000 !important; border-radius: 0 !important;
+}
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] div.absolute.z-40:has(> [data-slot=sidebar].portal-sidebar) [data-slot=new-session-shortcut] { display: none !important; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] div.absolute.z-40:has(> [data-slot=sidebar].portal-sidebar) [data-slot=sidebar-section-label] { display: none !important; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] div.absolute.z-40:has(> [data-slot=sidebar].portal-sidebar) [data-slot=gateway-heading] { display: none !important; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] div.absolute.z-40:has(> [data-slot=sidebar].portal-sidebar) [data-slot=agent-heading] {
+  background: transparent !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; height: 22px !important; min-height: 22px !important;
+}
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] div.absolute.z-40:has(> [data-slot=sidebar].portal-sidebar) .portal-agent-outline { display: none !important; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] div.absolute.z-40:has(> [data-slot=sidebar].portal-sidebar) .portal-agent-heading::before { background: none !important; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] div.absolute.z-40:has(> [data-slot=sidebar].portal-sidebar) [data-slot=agent-heading] { background-image: none !important; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] div.absolute.z-40:has(> [data-slot=sidebar].portal-sidebar) .portal-agent-avatar { width: 16px !important; height: 16px !important; border-radius: 0 !important; background: var(--art-operator) center/contain no-repeat !important; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] div.absolute.z-40:has(> [data-slot=sidebar].portal-sidebar) .portal-agent-avatar > * { opacity: 0 !important; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] div.absolute.z-40:has(> [data-slot=sidebar].portal-sidebar) .portal-agent-subtitle { display: none !important; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] div.absolute.z-40:has(> [data-slot=sidebar].portal-sidebar) .portal-agent-text,
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] div.absolute.z-40:has(> [data-slot=sidebar].portal-sidebar) .portal-agent-text * { font: 13px var(--mc-mono) !important; color: #000 !important; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] div.absolute.z-40:has(> [data-slot=sidebar].portal-sidebar) .portal-agent-name::before { content: "@"; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] div.absolute.z-40:has(> [data-slot=sidebar].portal-sidebar) .portal-session-row { background: transparent !important; color: #000 !important; font: 13px var(--mc-mono) !important; border-radius: 0 !important; min-height: 20px !important; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] div.absolute.z-40:has(> [data-slot=sidebar].portal-sidebar) .portal-session-row::before { content: "#"; color: #008000; margin-right: 2px; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] div.absolute.z-40:has(> [data-slot=sidebar].portal-sidebar) .portal-session-row :is(span, button) { color: inherit !important; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] div.absolute.z-40:has(> [data-slot=sidebar].portal-sidebar) .portal-session-row:has([aria-current=page]) { background: #0a246a !important; color: #fff !important; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] div.absolute.z-40:has(> [data-slot=sidebar].portal-sidebar) [data-slot=gateway-group] { background: transparent !important; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] div.absolute.z-40:has(> [data-slot=sidebar].portal-sidebar) [data-slot=sidebar-content] { background: #fff !important; gap: 0 !important; }
+/* settings home banner and notifications: mIRC dialog look */
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] .settings-home-banner { background: #fff !important; border: 2px solid !important; border-color: #808080 #fff #fff #808080 !important; border-radius: 0 !important; box-shadow: none !important; color: #000 !important; font-family: var(--mc-font, "Fixedsys Excelsior", monospace) !important; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] .settings-home-banner :is(p, div) { color: #000 !important; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] .settings-home-banner-title { color: #000080 !important; font-weight: bold !important; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] .settings-home-banner button { border-radius: 0 !important; background: var(--mc-face, #d4d0c8) !important; color: #000 !important; border: 2px solid !important; border-color: #fff #808080 #808080 #fff !important; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] :is([data-sonner-toast], [role=status][data-type], li[data-sonner-toast]) { border-radius: 0 !important; background: #fff !important; border: 2px solid !important; border-color: #fff #808080 #808080 #fff !important; color: #000 !important; box-shadow: 2px 2px 0 #404040 !important; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] :is(.hermes-toast-surface, [data-slot=card-stack-surface]) { border-radius: 0 !important; background: #fff !important; border: 2px solid !important; border-color: #fff #404040 #404040 #fff !important; box-shadow: 2px 2px 0 #000 !important; color: #000 !important; }
+:root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-slot=alert] { border-radius: 0 !important; }
+@media (max-width: 1100px) { :root[data-shell=portal][data-hermes-theme="shell-mirc"] [data-slot=composer-dock]:has(h1)::before { opacity: 0 !important; } }
